@@ -20,6 +20,7 @@ from .priors import (
 )
 from .llm_client import LLMConfig, MultimodalLLMClient
 from .pipeline import HabGeoPipeline, PipelineRunOptions
+from .agent_session import AgentGeorefSession, install_agent_skill
 
 __all__ = [
     "__version__",
@@ -33,4 +34,6 @@ __all__ = [
     "MultimodalLLMClient",
     "HabGeoPipeline",
     "PipelineRunOptions",
+    "AgentGeorefSession",
+    "install_agent_skill",
 ]

@@ -104,7 +104,24 @@ habgeo ui
 
 ---
 
-### 方式二：命令行高并发批处理（`habgeo` CLI）
+### 方式三：免 API 密钥 AI 智能体技能模式（直接复用已有 AI 会员订阅）
+
+如果您日常已经订阅了 **Claude Code**、**OpenAI Codex CLI**、**Gemini CLI / Antigravity** 或 **Cursor** 等具备看图能力的 AI 智能体，无需再单独申请或充值开发者 API Key！只需一行命令安装内置的 **HabGeo 智能体技能（Skill）**：
+
+```bash
+habgeo agent install-skill
+```
+
+（也可直接将仓库中的 `skills/habgeo/SKILL.md` 复制到项目的 `.claude/skills/habgeo/` 或 `.agents/skills/habgeo/` 目录。）
+
+随后直接在对话中告诉您的 AI 智能体：
+> *“使用 habgeo 技能帮我配准 `examples/sample_occurrences.csv` 中的槭叶铁线莲标本（cliff 陡崖预设，海拔 250–1300 米），结果输出到 `./agent_out`。”*
+
+AI 智能体会自动在本地调用 `habgeo agent init` 筛除植物园与坐标模糊记录、下载 30 米 DEM 并生成像素对齐的 `1024×1024` 卫星影像与等高线图对，用智能体自带的视觉能力逐一核验并调用 `habgeo agent decide` 输出经核验的坐标表，全程**零额外 API 费用**。
+
+---
+
+### 方式二：命令行高并发批处理（`habgeo` CLI · 适合大批量 API 或本地开源模型）
 
 配置环境变量（或在命令中直接加 `--api-key`）：
 

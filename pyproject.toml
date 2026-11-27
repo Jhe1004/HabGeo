@@ -56,3 +56,6 @@ habgeo = "habgeo.cli:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["habgeo*"]
+
+[tool.setuptools.package-data]
+habgeo = ["skill_data/*.md"]

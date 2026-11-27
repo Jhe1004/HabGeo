@@ -28,7 +28,7 @@ More than half of digitized natural history specimens lack geographic coordinate
 ## Key Features
 
 - **Zero Local GIS Preparation**: Automatically streams and locally caches global **30 m Copernicus GLO-30 DEM**, **Esri World Imagery**, **OpenTopoMap**, and administrative polygons (`Nominatim` / `ArcGIS`). Users never need to download multi-gigabyte rasters or shapefiles.
-- **Bring Your Own VLM API**: Works out of the box with **OpenRouter** (one API key for `Gemini`, `Qwen3-VL`, `GPT-4o`, `Claude`, etc.), **Google Official Gemini API**, **Alibaba DashScope (Bailian)**, **OpenAI**, or **local OpenAI-compatible servers** (`vLLM` / `Ollama`).
+- **Bring Your Own VLM API *or* Existing AI Agent Subscription (Zero Extra Cost)**: Run high-concurrency batch jobs with **OpenRouter**, **Gemini**, **DashScope**, **OpenAI**, or **local vLLM/Ollama**, **OR** install the built-in **Agent Skill (`habgeo agent install-skill`)** so your existing subscribed AI agent (Claude Code, OpenAI Codex CLI, Gemini CLI / Antigravity, Cursor) drives the entire visual verification loop locally **without any developer API key**.
 - **Dual-Track Species Habitat Priors (Quick Presets + Full Researcher Autonomy)**:
   1. **General Wild Mode (Zero-Config)**: Batch-clean multi-species datasets with zero species-specific inputs—automatically extracts label elevations and rejects urban buildings, farmland, roads, quarries, and open water.
   2. **Quick Preset Card**: Select one of **6 validated landform archetypes** (`cliff`, `scree`, `ravine`, `wash`, `montane_general`, `general_wild`) plus `[elev_min, elev_max]`, with optional 1-click AI Flora drafting.
@@ -164,6 +164,23 @@ habgeo run -i my_species.csv -o ./out_custom \
   --positive-cues "Must sit along moist red-sandstone stream gorges at evergreen broad-leaved forest margins; never on dry pine ridges" \
   --negative-cues "Urban buildings, tea terraces, commercial Cunninghamia plantations, wind-farm access roads"
 ```
+
+---
+
+### Option C: Zero-API-Key AI Agent Skill Mode (Use Your Existing AI Subscription)
+
+Already subscribe to **Claude Code**, **OpenAI Codex CLI**, **Gemini CLI / Antigravity**, or **Cursor** and don't want to buy a separate pay-as-you-go API key? Install the built-in **HabGeo Agent Skill** in one command:
+
+```bash
+habgeo agent install-skill
+```
+
+*(Or copy `skills/habgeo/SKILL.md` into `.claude/skills/habgeo/SKILL.md` or `.agents/skills/habgeo/SKILL.md`.)*
+
+Then simply ask your AI agent in natural language:
+> *"Use the habgeo skill to georeference `examples/sample_occurrences.csv` for Clematis acerifolia (cliff preset, 250–1300 m) into `./agent_out`."*
+
+Behind the scenes, your AI agent executes HabGeo's deterministic local GIS/DEM engine (`habgeo agent init` → `habgeo agent decide` → `habgeo agent export`), visually inspects each co-registered `1024×1024` satellite + contour map pair using its own multimodal vision, and outputs the exact same verified `*_maxent_ready.csv` and `*_audit_full.csv` tables—at **zero extra API cost**.
 
 ---
 
