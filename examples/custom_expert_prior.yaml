@@ -1,0 +1,32 @@
+# 示例 2：专家自主自定义生境先验卡片（Custom Expert Prior Card）
+# 适用场景：当研究者根据自身野外调查经验，对物种真实微生境的理解与《植物志》记载不同时，
+# 可自主填写或覆盖下列任意地形指标与遥感判读描述（支持中文或英文直接输入）！
+
+species: Clematis acerifolia
+common_name: 槭叶铁线莲
+mode: custom
+archetype: cliff
+
+# 1. 研究者自主界定的真实海拔上下限 (m)
+elev_min: 150
+elev_max: 1350
+
+# 2. 研究者自主界定的自然分布地理范围与选填外包框 [min_lon, min_lat, max_lon, max_lat]
+natural_range_text: 仅自然分布于中国太行山脉（北京房山/门头沟、河北西部、河南西北部、山西东南部石灰岩峡谷）；排除植物园与城市公园栽培记录。
+natural_bbox: [113.0, 34.8, 116.8, 40.5]
+
+# 3. 研究者自主定制的 30m DEM 连续微地形打分参数
+slope_min: 24.0
+slope_opt: 45.0
+slope_max: 85.0
+tpi_preference: cliff_or_gorge
+insitu_min_slope: 22.0   # 即使原始标本带有高精度 GPS，若落在山脚缓坡(<22°)停车场/村落也拒绝原位保留，强制复核崖壁！
+
+# 4. 研究者自主编写的遥感与等高线判读标准（直接注入 1024x1024 双图视觉核验器）
+habitat_description: 专性生长于太行山古生代灰岩大峡谷近垂直裸露绝壁裂隙与陡崖岩壁，绝不生于普通缓坡连片阔叶林冠下。
+positive_visual_cues: >
+  在 1024x1024 光学卫星图上，候选空心圆内部或紧邻边缘必须清晰可见灰白色/浅黄褐色天然裸露基岩陡崖、岩壁或峡谷陡坎裂隙，
+  绝不能是连片均匀郁闭的缓坡森林树冠；在 1024x1024 等高线图上，多条 10m 等高线必须高度密集收拢成陡崖带。
+negative_exclusions: >
+  城镇与村落建筑屋顶、景区水泥栈道与停车场、植物园/校园引种栽培、农田梯田、采石场人工矿坑、开放水面。
+source_note: Researcher field expertise override

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Verify CLI, Triage, Custom Priors & Web Workbench
+        run: |
+          habgeo --help
+          habgeo prior --list
+          python - << 'EOF'
+          import threading, urllib.request, json
+          import numpy as np, pandas as pd
+          from http.server import ThreadingHTTPServer
+          from habgeo.priors import load_prior_file
+          from habgeo.triage import load_occurrence_dataframe, triage_records
+          from habgeo.terrain_renderer import score_terrain_grid
+          from habgeo.webui import _HabGeoWebHandler
+
+          # 1. Test sample CSV triage
+          df = load_occurrence_dataframe("examples/sample_occurrences.csv")
+          p = load_prior_file("examples/custom_expert_prior_en.yaml")
+          recs = triage_records(df, default_species=p.species, natural_bbox=p.natural_bbox)
+          statuses = [r.triage_status for r in recs]
+          assert statuses == ["REJECT_CULTIVATED", "REJECT_GEOPRIVACY", "PASS_TO_ANCHOR", "PASS_TO_ANCHOR"], statuses
+
+          # 2. Test custom terrain scoring override
+          elev = np.array([[500.0, 500.0]], dtype=np.float32)
+          slope = np.array([[5.0, 45.0]], dtype=np.float32)
+          tpi = np.array([[0.0, 10.0]], dtype=np.float32)
+          sc = score_terrain_grid(elev, slope, tpi, p)
+          assert sc[0, 1] > sc[0, 0] + 20.0
+
+          # 3. Test WebUI endpoints
+          srv = ThreadingHTTPServer(("127.0.0.1", 0), _HabGeoWebHandler)
+          port = srv.server_address[1]
+          threading.Thread(target=srv.serve_forever, daemon=True).start()
+          html = urllib.request.urlopen(f"http://127.0.0.1:{port}/").read().decode("utf-8")
+          assert "HabGeo" in html
+          archs = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/archetypes").read().decode("utf-8"))
+          assert len(archs) == 6
+          srv.shutdown()
+          srv.server_close()
+          print("All offline CI checks passed!")
+          EOF

@@ -1,0 +1,40 @@
+# Example: Custom Expert Prior Card (English)
+# When your field botanical knowledge differs from or refines published Floras,
+# you can freely customize or override any 30m topographic parameter and visual criterion below.
+
+species: Clematis acerifolia
+common_name: Taihang Cliff Clematis
+mode: custom
+archetype: cliff
+
+# 1. Researcher-defined wild elevation bounds (m)
+elev_min: 150
+elev_max: 1350
+
+# 2. Native geographic distribution rule & optional bounding box [min_lon, min_lat, max_lon, max_lat]
+natural_range_text: >
+  Strictly endemic to the Taihang Mountains of northern China (western Beijing Fangshan/Mentougou,
+  western Hebei, northwestern Henan, and southeastern Shanxi limestone gorges). Reject all botanical
+  garden or urban park introductions.
+natural_bbox: [113.0, 34.8, 116.8, 40.5]
+
+# 3. Custom 30m DEM continuous micro-topography scoring curve
+slope_min: 24.0
+slope_opt: 45.0
+slope_max: 85.0
+tpi_preference: cliff_or_gorge
+insitu_min_slope: 22.0   # Reject valley-floor parking lot GPS (<22°) from zero-displacement retention!
+
+# 4. Custom satellite & contour visual verification criteria (injected into Dual 1024x1024 VLM verifier)
+habitat_description: >
+  Obligate chasmophyte restricted to near-vertical Paleozoic limestone cliffs and rocky gorge crevices;
+  never occurs under unbroken gentle-slope closed forest canopy.
+positive_visual_cues: >
+  On the 1024x1024 Satellite image: Inside or immediately touching the hollow circle, clearly visible
+  pale-grey or buff exposed limestone bedrock cliff faces, rocky crags, or steep canyon ledges — NOT a
+  continuous closed green forest canopy. On the 1024x1024 Contour image: Multiple 10m contour lines must
+  converge tightly into a steep cliff/escarpment band.
+negative_exclusions: >
+  Urban or village buildings, scenic walkways/parking lots, botanical gardens, terraced farmland,
+  open-pit limestone quarries, and open water bodies.
+source_note: Researcher field expertise override

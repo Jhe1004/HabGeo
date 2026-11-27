@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Secrets & local environment
+.env
+.env.*
+.venv/
+venv/
+
+# HabGeo runtime caches & outputs
+.habgeo_cache/
+habgeo_runs/
+habgeo_output/
+out_*/
+*_checkpoint.jsonl
+
+# OS metadata
+.DS_Store
+Thumbs.db

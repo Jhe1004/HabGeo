@@ -1,0 +1,10 @@
+# 示例 1：极简预设生境先验卡片（Quick Preset Card）
+# 用户只需填物种名、选一个微地貌原型 `archetype`，并给海拔上下限即可直接运行！
+
+species: Saussurea medusa
+common_name: 水母雪兔子
+mode: preset
+archetype: scree
+elev_min: 3500
+elev_max: 5600
+source_note: Quick preset card

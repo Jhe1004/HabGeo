@@ -1,0 +1,5 @@
+gbifID,species,decimalLatitude,decimalLongitude,coordinateUncertaintyInMeters,country,stateProvince,county,locality,verbatimElevation,establishmentMeans,informationWithheld
+1001,Clematis acerifolia,39.9992,116.2085,20,China,Beijing,Haidian,"Institute of Botany, Chinese Academy of Sciences Botanical Garden",,CULTIVATED,
+1002,Clematis acerifolia,39.8000,115.9000,25000,China,Beijing,Fangshan,Shidu,,,Coordinate uncertainty increased to 25000m for sensitive species
+1003,Clematis acerifolia,39.63861,115.59528,15,China,Beijing,Fangshan District,Shidu limestone cliff gorge,380 m,,
+1004,Clematis acerifolia,,,,China,Beijing,Mentougou District,Miaofengshan / Longmengou steep limestone cliffs,650 m,,
